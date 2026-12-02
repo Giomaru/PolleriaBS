@@ -130,6 +130,13 @@ main.container1::after { content: ""; display: block; clear: both; }
 .redes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .disclaimer-text { padding: 0 12px; }
 
+/* Títulos largos y totales: nunca más anchos que la pantalla */
+h1, h2, h3 { overflow-wrap: break-word; }
+#mantenimiento h1, #mantenimiento h2, #mante h1, #mante h2, #login h1, #registro h1, #reporte h1, .usuarioh1 {
+  font-size: clamp(22px, 6vw, 40px); overflow-wrap: anywhere;
+}
+.totalcanasta { width: auto; max-width: 100%; margin-left: clamp(0px, 3vw, 30px); margin-right: clamp(0px, 3vw, 30px); font-size: clamp(22px, 4vw, 40px); }
+
 /* --- Tablet ---------------------------------------------------------------- */
 @media (max-width: 900px) {
   .cuadrocarta3 { flex-direction: column; text-align: center; padding: 16px; }

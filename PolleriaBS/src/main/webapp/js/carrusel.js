@@ -2,8 +2,8 @@ var c = 1;
 
  /Efecto del carrusell/
  function efecto() {
-    document.querySelector("#imgcab")?.style.opacity = "0"; /rango[0-1]/
-    document.querySelector("#imgcab")?.style.transition = "all 1s";  
+    if (document.querySelector("#imgcab")) document.querySelector("#imgcab").style.opacity = "0"; /rango[0-1]/
+    if (document.querySelector("#imgcab")) document.querySelector("#imgcab").style.transition = "all 1s";  
     setTimeout(carrusel, 500);
 }
 
@@ -12,8 +12,8 @@ function carrusel() {
     c++;
     if (c > 10) c = 1;
     document.getElementById("imgcab")?.setAttribute("src", "imagenes/IMG" +c+ ".jpg");
-   document.querySelector("#imgcab")?.style.opacity = "1"; /rango[0-1]/
-    document.querySelector("#imgcab")?.style.transition = "all 1s";
+   if (document.querySelector("#imgcab")) document.querySelector("#imgcab").style.opacity = "1"; /rango[0-1]/
+    if (document.querySelector("#imgcab")) document.querySelector("#imgcab").style.transition = "all 1s";
     setTimeout(efecto, 5000);
 }
 document.body.setAttribute("onload","carrusel()");
@@ -80,7 +80,7 @@ const precioSpan = document.getElementById("precio"); // Cambia "precio" a "prec
 const totalSpan2 = document.getElementById("subtotal2");
 
 let quantity = 0;
-const precio = parseFloat(precioSpan.textContent); // Convierte el texto del precio a número
+const precio = precioSpan ? parseFloat(precioSpan.textContent) : 0; // Convierte el texto del precio a número
 
 decrementButton?.addEventListener("click", () => {
     if (quantity > 0) {
