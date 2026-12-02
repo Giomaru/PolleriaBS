@@ -55,6 +55,14 @@ Abre http://localhost:8080. Docker levanta MySQL con el esquema y los datos de e
 
 **Sin Docker:** importa `database/bd_polleria.sql` en MySQL 8, define `DB_PASSWORD` con tu clave de MySQL y ejecuta el proyecto en Tomcat 10.1 desde Eclipse (*Import → Existing Projects*), o compílalo con `mvn package` dentro de la carpeta `PolleriaBS`.
 
+### Publicarla
+
+`render.yaml` la despliega en Render (plan gratuito, Docker). MySQL va aparte, por ejemplo en Aiven gratis: se carga `database/` en una base `bd_polleria` y en Render se completan `DB_URL`, `DB_USER` y `DB_PASSWORD`. La URL debe pedir SSL:
+
+```
+jdbc:mysql://HOST:PUERTO/bd_polleria?sslMode=REQUIRED&serverTimezone=America/Lima&characterEncoding=UTF-8
+```
+
 ## Mejoras de 2026
 
 - Script SQL de la base de datos, reconstruido a partir del código (antes no estaba en el repositorio).
