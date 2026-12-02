@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Detalle Producto</title>
 <link rel="stylesheet" type="text/css" href="css/mis_estilos.css">
+<link rel="stylesheet" type="text/css" href="css/responsive.css">
 </head>
 <body>
 	<header class="header">
@@ -49,8 +50,9 @@
 			<!-- Ejemplo de un producto -->
 			<div class="cuadrocarta3">
 
-				<img class="imagenproducto3" id="pollo15"
-					src="imagenes/1-4 POLLO.jpg" alt="producto">
+				<img class="imagenproducto3"
+					src="productos/PRO<%=prod.getIdprod()%>.jpg" alt="<%=prod.getNombreprod()%>"
+					onerror="this.onerror=null;this.src='imagenes/1-4 POLLO.jpg'">
 				<div class="cuadrito3">
 					<h2 class="nombre3"><%=prod.getNombreprod()%></h2>
 					<p class="descripcion3"><%=prod.getDescripcion()%></p>

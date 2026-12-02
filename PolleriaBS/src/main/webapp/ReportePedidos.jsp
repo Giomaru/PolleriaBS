@@ -13,6 +13,7 @@
 	rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="css/mis_estilos.css">
 <style type="text/css"></style>
+<link rel="stylesheet" type="text/css" href="css/responsive.css">
 </head>
 <body>
 	<header class="header">

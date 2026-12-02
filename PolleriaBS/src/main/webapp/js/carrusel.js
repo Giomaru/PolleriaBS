@@ -2,8 +2,8 @@ var c = 1;
 
  /Efecto del carrusell/
  function efecto() {
-    document.querySelector("#imgcab").style.opacity = "0"; /rango[0-1]/
-    document.querySelector("#imgcab").style.transition = "all 1s";  
+    document.querySelector("#imgcab")?.style.opacity = "0"; /rango[0-1]/
+    document.querySelector("#imgcab")?.style.transition = "all 1s";  
     setTimeout(carrusel, 500);
 }
 
@@ -11,9 +11,9 @@ var c = 1;
 function carrusel() {
     c++;
     if (c > 10) c = 1;
-    document.getElementById("imgcab").setAttribute("src", "imagenes/IMG" +c+ ".jpg");
-   document.querySelector("#imgcab").style.opacity = "1"; /rango[0-1]/
-    document.querySelector("#imgcab").style.transition = "all 1s";
+    document.getElementById("imgcab")?.setAttribute("src", "imagenes/IMG" +c+ ".jpg");
+   document.querySelector("#imgcab")?.style.opacity = "1"; /rango[0-1]/
+    document.querySelector("#imgcab")?.style.transition = "all 1s";
     setTimeout(efecto, 5000);
 }
 document.body.setAttribute("onload","carrusel()");
@@ -54,21 +54,21 @@ function yt(e) {
     window.open("https://www.youtube.com/");
 }
  
- document.getElementById("r1").setAttribute("onmouseover","redespost(this)");
- document.getElementById("r1").setAttribute("onmouseout","redesactual(this)");
- document.getElementById("r2").setAttribute("onmouseover","redespost(this)");
- document.getElementById("r2").setAttribute("onmouseout","redesactual(this)");
- document.getElementById("r3").setAttribute("onmouseover","redespost(this)");
- document.getElementById("r3").setAttribute("onmouseout","redesactual(this)");
- document.getElementById("r4").setAttribute("onmouseover","redespost(this)");
- document.getElementById("r4").setAttribute("onmouseout","redesactual(this)");
- document.getElementById("r5").setAttribute("onmouseover","redespost(this)");
- document.getElementById("r5").setAttribute("onmouseout","redesactual(this)");
+ document.getElementById("r1")?.setAttribute("onmouseover","redespost(this)");
+ document.getElementById("r1")?.setAttribute("onmouseout","redesactual(this)");
+ document.getElementById("r2")?.setAttribute("onmouseover","redespost(this)");
+ document.getElementById("r2")?.setAttribute("onmouseout","redesactual(this)");
+ document.getElementById("r3")?.setAttribute("onmouseover","redespost(this)");
+ document.getElementById("r3")?.setAttribute("onmouseout","redesactual(this)");
+ document.getElementById("r4")?.setAttribute("onmouseover","redespost(this)");
+ document.getElementById("r4")?.setAttribute("onmouseout","redesactual(this)");
+ document.getElementById("r5")?.setAttribute("onmouseover","redespost(this)");
+ document.getElementById("r5")?.setAttribute("onmouseout","redesactual(this)");
 
-document.getElementById("r1").setAttribute("onclick", "face(this)");
-document.getElementById("r2").setAttribute("onclick", "ig(this)");
-document.getElementById("r3").setAttribute("onclick", "twit(this)");
-document.getElementById("r4").setAttribute("onclick", "yt(this)");
+document.getElementById("r1")?.setAttribute("onclick", "face(this)");
+document.getElementById("r2")?.setAttribute("onclick", "ig(this)");
+document.getElementById("r3")?.setAttribute("onclick", "twit(this)");
+document.getElementById("r4")?.setAttribute("onclick", "yt(this)");
 
 
 /sumando cantidad detalle/
@@ -82,14 +82,14 @@ const totalSpan2 = document.getElementById("subtotal2");
 let quantity = 0;
 const precio = parseFloat(precioSpan.textContent); // Convierte el texto del precio a número
 
-decrementButton.addEventListener("click", () => {
+decrementButton?.addEventListener("click", () => {
     if (quantity > 0) {
         quantity--;
         updateQuantityAndTotal();
     }
 });
 
-incrementButton.addEventListener("click", () => {
+incrementButton?.addEventListener("click", () => {
     quantity++;
     updateQuantityAndTotal();
 });

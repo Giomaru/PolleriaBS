@@ -60,6 +60,10 @@ Abre http://localhost:8080. Docker levanta MySQL con el esquema y los datos de e
 - Script SQL de la base de datos, reconstruido a partir del código (antes no estaba en el repositorio).
 - Credenciales fuera del código, en variables de entorno.
 - Corregido `web.xml`, que referenciaba una clase inexistente e impedía el despliegue.
+- **Diseño adaptable** a celular, tablet y PC (`css/responsive.css`): rejillas fluidas, imágenes que no se deforman, menús que se ajustan y formularios y tablas usables en pantallas chicas.
+- Cada producto de la carta muestra su propia foto, con una imagen de respaldo si no tiene.
+- Corregidos errores de JavaScript que detenían los scripts en algunas páginas.
+- Datos con tildes y ñ guardados correctamente en UTF-8.
 - Compilación con **Maven** y ejecución con **Docker Compose**.
 
 ## Limitaciones conocidas

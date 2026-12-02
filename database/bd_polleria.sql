@@ -1,6 +1,8 @@
 -- Base de datos de Pollería Brasas y Sazón
 -- Reconstruida a partir de las consultas del código (GestionProducto, GestionPedido, GestionUsuario...).
 
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS bd_polleria CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
 USE bd_polleria;
 
@@ -56,25 +58,26 @@ DELIMITER ;
 INSERT INTO tb_categorias (nombre_categoria) VALUES
  ('Brasas'), ('Parrillas'), ('Fusión Criolla'), ('Broaster'), ('Hamburguesas'), ('Ensaladas'), ('Desayunos');
 
-INSERT INTO tb_productos (nombre_prod, descripcion, id_categoria, precio) VALUES
- ('1/4 de Pollo a la Brasa', 'Nuestro tradicional 1/4 de pollo con abundantes papas fritas y ensalada personal', 1, 24.90),
- ('1/4 a lo Pobre', '1/4 de pollo a la brasa + huevo frito + plátano frito + papas fritas + ensalada', 1, 28.90),
- ('1/4 Salchibrasa', '1/4 de pollo a la brasa con salchipapa y ensalada', 1, 28.90),
- ('1/4 Anticuchero', '1/4 de pollo a la brasa con un palito de anticucho y papas', 1, 30.90),
- ('1/4 Choricero', '1/4 de pollo a la brasa con chorizo parrillero y papas', 1, 30.90),
- ('1/4 Carretillero', '1/4 de pollo a la brasa con anticucho, mollejas y papas', 1, 32.90),
- ('Anticuchos', 'Dos palitos de anticucho de corazón con papas doradas', 2, 28.90),
- ('Pechuga a la Parrilla', 'Pechuga a la parrilla con papas fritas y ensalada', 2, 29.90),
- ('Parrilla para 2', 'Pollo, chorizo, anticucho y chuleta con papas y ensalada', 2, 68.90),
- ('Parrilla Familiar', 'Parrilla surtida para 4 personas con guarniciones', 2, 93.90),
- ('Lomo Saltado', 'Lomo de res saltado al wok con papas fritas y arroz', 3, 33.90),
- ('Chaufa de Pollo', 'Arroz chaufa con pollo, tortilla y cebollita china', 3, 29.90),
- ('Chicharrón de Pollo', 'Trozos de pollo crocante con papas y salsas', 4, 20.90),
- ('6 Wings + Papas Fritas', 'Seis alitas en salsa a elección con papas fritas', 4, 17.90),
- ('Clásica + Papas + Gaseosa', 'Hamburguesa clásica con papas fritas y gaseosa personal', 5, 19.90),
- ('Ensalada Delicia de Palta', 'Lechuga, palta, tomate, choclo y queso fresco', 6, 18.90),
- ('Desayuno Americano', 'Huevos revueltos, pan, mantequilla, mermelada y café', 7, 11.90),
- ('Sándwich Pollo a la Brasa', 'Pan ciabatta con pollo a la brasa deshilachado y cremas', 7, 11.90);
+-- El ID de cada producto coincide con su foto en webapp/productos (PRO<id>.jpg).
+INSERT INTO tb_productos (idprod, nombre_prod, descripcion, id_categoria, precio) VALUES
+ (1,  '1/4 de Pollo a la Brasa', 'Nuestro tradicional 1/4 de pollo con abundantes papas fritas y ensalada personal', 1, 24.90),
+ (2,  '1/4 a lo Pobre', '1/4 de pollo a la brasa + huevo frito + plátano frito + papas fritas + ensalada', 1, 28.90),
+ (3,  '1/4 Salchibrasa', '1/4 de pollo a la brasa con salchipapa y ensalada', 1, 28.90),
+ (4,  '1/4 Anticuchero', '1/4 de pollo a la brasa con un palito de anticucho y papas', 1, 30.90),
+ (5,  '1/4 Choricero', '1/4 de pollo a la brasa con chorizo parrillero y papas', 1, 30.90),
+ (6,  '1/4 Carretillero', '1/4 de pollo a la brasa con anticucho, mollejas y papas', 1, 32.90),
+ (14, 'Anticuchos', 'Dos palitos de anticucho de corazón con papas doradas', 2, 28.90),
+ (15, 'Pechuga a la Parrilla', 'Pechuga a la parrilla con papas fritas y ensalada', 2, 29.90),
+ (18, 'Parrilla para 2', 'Pollo, chorizo, anticucho y chuleta con papas y ensalada', 2, 68.90),
+ (19, 'Parrilla Familiar', 'Parrilla surtida para 4 personas con guarniciones', 2, 93.90),
+ (22, 'Lomo Saltado', 'Lomo de res saltado al wok con papas fritas y arroz', 3, 33.90),
+ (26, 'Chaufa de Pollo', 'Arroz chaufa con pollo, tortilla y cebollita china', 3, 29.90),
+ (27, 'Chicharrón de Pollo', 'Trozos de pollo crocante con papas y salsas', 4, 20.90),
+ (29, '6 Wings + Papas Fritas', 'Seis alitas en salsa a elección con papas fritas', 4, 17.90),
+ (34, 'Clásica + Papas + Gaseosa', 'Hamburguesa clásica con papas fritas y gaseosa personal', 5, 19.90),
+ (35, 'Ensalada Delicia de Palta', 'Lechuga, palta, tomate, choclo y queso fresco', 6, 18.90),
+ (39, 'Desayuno Americano', 'Huevos revueltos, pan, mantequilla, mermelada y café', 7, 11.90),
+ (44, 'Sándwich Pollo a la Brasa', 'Pan ciabatta con pollo a la brasa deshilachado y cremas', 7, 11.90);
 
 -- Usuarios de demostración (solo para pruebas locales)
 INSERT INTO tb_usuarios (nombre, apellido_pat, apellido_mat, usuario, clave, tipo) VALUES
@@ -83,4 +86,4 @@ INSERT INTO tb_usuarios (nombre, apellido_pat, apellido_mat, usuario, clave, tip
 
 INSERT INTO tb_pedidos (id_prod, cantidad, precio, subtotal, nombre_cliente, direccion_cliente, estado_pedido, fecha_registro) VALUES
  (1, 2, 24.90, 49.80, 'Ana Torres', 'Av. Los Olivos 123', 'PENDIENTE', NOW()),
- (9, 1, 68.90, 68.90, 'Luis Rojas', 'Jr. Las Flores 456', 'ENTREGADO', NOW());
+ (18, 1, 68.90, 68.90, 'Luis Rojas', 'Jr. Las Flores 456', 'ENTREGADO', NOW());

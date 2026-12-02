@@ -9,6 +9,8 @@
 <meta charset="UTF-8">
 <title>Carta</title>
 <link rel="stylesheet" type="text/css" href="css/mis_estilos.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="css/responsive.css">
 </head>
 <body>
 	<header class="header">
@@ -83,8 +85,9 @@
 				for (Producto p : listado) {
 			%>
 			<div class="card">
-				<img class="imagenproducto" id="pollo15" src="productos/PRO9.jpg"
-					alt="promociones">
+				<img class="imagenproducto" src="productos/PRO<%=p.getIdprod()%>.jpg"
+					alt="<%=p.getNombreprod()%>" loading="lazy"
+					onerror="this.onerror=null;this.src='productos/PRO9.jpg'">
 				<h2 class="nombre"><%=p.getNombreprod()%></h2>
 				<p class="descripcion"><%=p.getDescripcion()%></p>
 				<br>

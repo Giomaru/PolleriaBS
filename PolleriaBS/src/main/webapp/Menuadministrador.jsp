@@ -7,7 +7,8 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Menu Administrador</title>
 	<link rel="stylesheet" type="text/css" href="css/mis_estilos.css">
-	</head>
+	<link rel="stylesheet" type="text/css" href="css/responsive.css">
+</head>
 <body>
 	<header class="header">
 		<div class="logo-container">
