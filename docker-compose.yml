@@ -1,0 +1,23 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: polleria
+    volumes:
+      - ./database/bd_polleria.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ppolleria"]
+      interval: 5s
+      retries: 20
+
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:mysql://db:3306/bd_polleria?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=America/Lima
+      DB_USER: root
+      DB_PASSWORD: polleria
+    depends_on:
+      db:
+        condition: service_healthy
