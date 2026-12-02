@@ -76,6 +76,6 @@ Proyecto de aprendizaje, con decisiones que hoy haría distinto:
 
 ## Equipo
 
-- **Giomar Ramírez** — [GitHub](https://github.com/Giomaru) · [LinkedIn](https://www.linkedin.com/in/giomaru/)
+- **Giomar Ramirez** — [GitHub](https://github.com/Giomaru) · [LinkedIn](https://www.linkedin.com/in/giomaru/)
 - Jacky Garay — carta y pedidos con base de datos, reporte de pedidos
 - Manuel León — mantenimiento de productos
